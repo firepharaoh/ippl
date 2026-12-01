@@ -9,6 +9,7 @@ const char* TestName = "VortexInFourier3D";
 #include <cstdlib>
 #include <iostream>
 #include <string>
+#include <vector>
 
 #include "datatypes.h"
 #include "Utility/IpplTimings.h"
@@ -31,6 +32,7 @@ int main(int argc, char* argv[]) {
                    "[--remesh-freq frequency] [--diagnostics-freq frequency] "
                    "[--lcfl value] [--adaptive-lcfl] "
                    "[--final-time time] "
+                   "[--snapshot-time time] (repeatable) "
                    "[--integrator euler|leapfrog|rk4] "
                    "[--rhs-consistency-time time] [--remesh-spectrum-dump] "
                    "[--pipeline-trace] [--pipeline-trace-freq frequency] "
@@ -61,6 +63,7 @@ int main(int argc, char* argv[]) {
         double lcfl = 1.0;
         bool adaptive_lcfl = false;
         double final_time = -1.0;
+        std::vector<double> snapshot_times;
         double rhs_consistency_time = -1.0;
         bool remesh_spectrum_dump = false;
         bool pipeline_trace = false;
@@ -101,6 +104,8 @@ int main(int argc, char* argv[]) {
                 adaptive_lcfl = true;
             } else if (option == "--final-time" && arg < static_cast<unsigned>(argc)) {
                 final_time = std::atof(argv[arg++]);
+            } else if (option == "--snapshot-time" && arg < static_cast<unsigned>(argc)) {
+                snapshot_times.push_back(std::atof(argv[arg++]));
             } else if (option == "--rhs-consistency-time" && arg < static_cast<unsigned>(argc)) {
                 rhs_consistency_time = std::atof(argv[arg++]);
             } else if (option == "--integrator" && arg < static_cast<unsigned>(argc)) {
@@ -274,6 +279,12 @@ int main(int argc, char* argv[]) {
         manager.setLCFL(lcfl);
         manager.setAdaptiveLCFL(adaptive_lcfl);
         manager.setFinalTime(final_time);
+        try {
+            manager.setSnapshotTimes(snapshot_times);
+        } catch (const std::invalid_argument& error) {
+            msg << error.what() << endl;
+            ippl::Comm->abort();
+        }
         manager.pre_run();
         manager.run(manager.getNt());
 

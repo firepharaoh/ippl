@@ -109,6 +109,8 @@ private:
     int last_remesh_step_m = -1;
     bool pipeline_trace_m = false;
     int pipeline_trace_freq_m = 1;
+    std::vector<double> snapshot_times_m;
+    std::size_t next_snapshot_time_m = 0;
     bool remesh_pre_scatter_positions_dumped_m = false;
     double final_time_m = -1.0;
 
@@ -163,6 +165,7 @@ public:
         if (spectrum_dump_m) {
             writeStepSpectrumDump3D();
         }
+        dumpScheduledSnapshot3D();
     }
 
     void pre_step() override {
@@ -170,7 +173,10 @@ public:
     }
 
     void post_step() override {
+        const bool periodicDump = this->dump_freq_m > 0
+                                  && (this->it_m + 1) % this->dump_freq_m == 0;
         AlvineManager<T, Dim>::post_step();
+        dumpScheduledSnapshot3D(periodicDump);
         maybeRunRHSConsistencyDiagnostic3D();
         if (spectrum_dump_m) {
             writeStepSpectrumDump3D();
@@ -216,6 +222,31 @@ public:
 
     void setFinalTime(const double finalTime) {
         final_time_m = finalTime;
+    }
+
+    // Snapshot times are physical times. If a requested time falls between
+    // steps, capture the first completed step at or after that time.
+    void setSnapshotTimes(std::vector<double> times) {
+        for (double time : times) {
+            if (!std::isfinite(time) || time < 0.0) {
+                throw std::invalid_argument("Snapshot times must be finite and non-negative.");
+            }
+        }
+        std::sort(times.begin(), times.end());
+        times.erase(std::unique(times.begin(), times.end()), times.end());
+        snapshot_times_m = std::move(times);
+        next_snapshot_time_m = 0;
+    }
+
+    void dumpScheduledSnapshot3D(const bool alreadyDumped = false) {
+        constexpr double tolerance = 1e-12;
+        bool due = false;
+        while (next_snapshot_time_m < snapshot_times_m.size()
+               && this->time_m + tolerance >= snapshot_times_m[next_snapshot_time_m]) {
+            due = true;
+            ++next_snapshot_time_m;
+        }
+        if (due && !alreadyDumped) dump();
     }
 
     void setSpectrumDump(const bool enabled) {

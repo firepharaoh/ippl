@@ -24,7 +24,9 @@ const char* TestName = "SpectralFSL3D";
 #include <cctype>
 #include <cstdlib>
 #include <iostream>
+#include <stdexcept>
 #include <string>
+#include <vector>
 
 #include "datatypes.h"
 #include "Utility/IpplTimings.h"
@@ -46,6 +48,7 @@ int main(int argc, char* argv[]) {
                    "[--diagnostics-freq frequency] [--adaptive-lcfl] [--lcfl value] "
                    "[--integrator euler|leapfrog|rk4|strang] [--rk4-stage-trace] "
                    "[--no-stretching] "
+                   "[--snapshot-time time] (repeatable) "
                    "[--overallocate value] [--info level]"
                 << endl;
             ippl::Comm->abort();
@@ -64,6 +67,7 @@ int main(int argc, char* argv[]) {
 
         double dt = 0.05;
         double finalTime = -1.0;
+        std::vector<double> snapshotTimes;
         std::string method = "sfsl3d";
         std::string testCase = "taylor_green_3d";
         int spectralFilter = 0;
@@ -81,6 +85,8 @@ int main(int argc, char* argv[]) {
                 dt = std::atof(argv[arg++]);
             } else if (option == "--final-time" && arg < static_cast<unsigned>(argc)) {
                 finalTime = std::atof(argv[arg++]);
+            } else if (option == "--snapshot-time" && arg < static_cast<unsigned>(argc)) {
+                snapshotTimes.push_back(std::atof(argv[arg++]));
             } else if (option == "--method" && arg < static_cast<unsigned>(argc)) {
                 method = argv[arg++];
             } else if (option == "--test-case" && arg < static_cast<unsigned>(argc)) {
@@ -188,6 +194,12 @@ int main(int argc, char* argv[]) {
         manager.setAdaptiveLCFL(adaptiveLCFL);
         manager.setLCFL(lcfl);
         manager.setFinalTime(finalTime);
+        try {
+            manager.setSnapshotTimes(snapshotTimes);
+        } catch (const std::invalid_argument& error) {
+            msg << error.what() << endl;
+            ippl::Comm->abort();
+        }
         manager.setUseStretching(useStretching);
         manager.setRK4StageTrace(rk4StageTrace);
         manager.pre_run();

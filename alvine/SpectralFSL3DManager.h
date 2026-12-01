@@ -8,6 +8,7 @@
 #include <memory>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
 #include "core/AlvineManager.h"
 #include "fields/FieldContainer.hpp"
@@ -33,6 +34,8 @@ private:
     bool leapfrog_history_valid_m = false;
     bool rk4_stage_trace_m = false;
     bool rk4_stage_trace_initialized_m = false;
+    std::vector<double> snapshot_times_m;
+    std::size_t next_snapshot_time_m = 0;
     ComplexField_t euler_sx_m, euler_sy_m, euler_sz_m;
     std::array<ComplexField_t, 3> strang_base_m, strang_sum_m;
 
@@ -60,6 +63,30 @@ public:
 
     void setFinalTime(const double finalTime) {
         final_time_m = finalTime;
+    }
+
+    // Capture the first completed step at or after each requested physical time.
+    void setSnapshotTimes(std::vector<double> times) {
+        for (double time : times) {
+            if (!std::isfinite(time) || time < 0.0) {
+                throw std::invalid_argument("Snapshot times must be finite and non-negative.");
+            }
+        }
+        std::sort(times.begin(), times.end());
+        times.erase(std::unique(times.begin(), times.end()), times.end());
+        snapshot_times_m = std::move(times);
+        next_snapshot_time_m = 0;
+    }
+
+    void dumpScheduledSnapshot3D(const bool alreadyDumped = false) {
+        constexpr double tolerance = 1e-12;
+        bool due = false;
+        while (next_snapshot_time_m < snapshot_times_m.size()
+               && this->time_m + tolerance >= snapshot_times_m[next_snapshot_time_m]) {
+            due = true;
+            ++next_snapshot_time_m;
+        }
+        if (due && !alreadyDumped) dump();
     }
 
     void setUseStretching(const bool enabled) {
@@ -120,6 +147,7 @@ public:
         resetVirtualParticlesToGridFromTGV3D();
         scatterAndSolveCurrentParticles3D();
         logDiagnostics3D();
+        dumpScheduledSnapshot3D();
     }
 
     void advance() override {
@@ -146,9 +174,10 @@ public:
             logDiagnostics3D();
         }
 
-        if (this->dump_freq_m > 0 && this->it_m % this->dump_freq_m == 0) {
-            this->dump();
-        }
+        const bool periodicDump = this->dump_freq_m > 0
+                                  && this->it_m % this->dump_freq_m == 0;
+        dumpScheduledSnapshot3D(periodicDump);
+        if (periodicDump) this->dump();
 
         m << this->it_m << " Done" << endl;
     }
