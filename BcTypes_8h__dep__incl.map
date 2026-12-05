@@ -1,0 +1,52 @@
+<map id="BcTypes.h" name="BcTypes.h">
+<area shape="rect" id="node1" title=" " alt="" coords="2819,5,2902,31"/>
+<area shape="rect" id="node2" href="$BConds_8h.html" title=" " alt="" coords="2660,79,2738,104"/>
+<area shape="rect" id="node3" href="$Field_8h.html" title=" " alt="" coords="2669,152,2729,177"/>
+<area shape="rect" id="node21" href="$IpplCore_8h.html" title=" " alt="" coords="2404,225,2484,251"/>
+<area shape="rect" id="node4" href="$AbsorbingBC_8h.html" title=" " alt="" coords="3249,379,3357,405"/>
+<area shape="rect" id="node8" href="$AutoTune_8cpp.html" title="Width&#45;2 (CIC) scatter / gather auto&#45;tuner implementation." alt="" coords="2622,460,2725,485"/>
+<area shape="rect" id="node9" href="$FFTOpenPoissonSolver_8h.html" title=" " alt="" coords="2466,379,2636,405"/>
+<area shape="rect" id="node20" href="$FFTTruncatedGreenPeriodicPoissonSolver_8h.html" title=" " alt="" coords="2255,372,2442,412"/>
+<area shape="rect" id="node37" href="$Maxwell_8h.html" title=" " alt="" coords="2986,379,3065,405"/>
+<area shape="rect" id="node39" href="$NativeNUFFT_8h.html" title=" " alt="" coords="3251,225,3366,251"/>
+<area shape="rect" id="node42" href="$Poisson_8h.html" title=" " alt="" coords="2016,299,2094,324"/>
+<area shape="rect" id="node48" href="$UniformCartesian_8hpp.html" title=" " alt="" coords="2762,225,2908,251"/>
+<area shape="rect" id="node5" href="$FDTDSolverBase_8h.html" title=" " alt="" coords="3159,460,3292,485"/>
+<area shape="rect" id="node6" href="$NonStandardFDTDSolver_8h.html" title="Defines the NonStandardFDTDSolver class for solving Maxwell&#39;s equations using a non&#45;standard Finite&#45;D..." alt="" coords="3203,533,3382,559"/>
+<area shape="rect" id="node7" href="$StandardFDTDSolver_8h.html" title="Defines the StandardFDTDSolver class for solving Maxwell&#39;s equations using the FDTD method." alt="" coords="3019,533,3174,559"/>
+<area shape="rect" id="node10" href="$ChargedParticles_8hpp.html" title=" " alt="" coords="2276,460,2421,485"/>
+<area shape="rect" id="node15" href="$datatypes_8h.html" title=" " alt="" coords="2028,460,2116,485"/>
+<area shape="rect" id="node11" href="$LandauDampingMixedExec_8cpp.html" title=" " alt="" coords="2096,533,2299,559"/>
+<area shape="rect" id="node12" href="$LandauDampingMixedPrecision_8cpp.html" title=" " alt="" coords="2324,533,2552,559"/>
+<area shape="rect" id="node13" href="$LandauDampingParameterList_8cpp.html" title=" " alt="" coords="2576,533,2798,559"/>
+<area shape="rect" id="node14" href="$UniformPlasmaTest_8cpp.html" title=" " alt="" coords="2823,533,2986,559"/>
+<area shape="rect" id="node16" href="$BumponTailInstability_8cpp.html" title=" " alt="" coords="303,533,474,559"/>
+<area shape="rect" id="node17" href="$FieldSolverBase_8h.html" title=" " alt="" coords="1258,533,1385,559"/>
+<area shape="rect" id="node18" href="$LandauDamping_8cpp.html" title=" " alt="" coords="1789,533,1929,559"/>
+<area shape="rect" id="node19" href="$PenningTrap_8cpp.html" title=" " alt="" coords="1953,533,2072,559"/>
+<area shape="rect" id="node22" href="$Ippl_8h.html" title=" " alt="" coords="1146,379,1199,405"/>
+<area shape="rect" id="node23" href="$BareField_8hpp.html" title=" " alt="" coords="159,460,260,485"/>
+<area shape="rect" id="node24" href="$BaseManager_8h.html" title=" " alt="" coords="23,460,135,485"/>
+<area shape="rect" id="node25" href="$Buffers_8cpp.html" title=" " alt="" coords="285,460,372,485"/>
+<area shape="rect" id="node26" href="$ChargedParticlesPIF_8hpp.html" title=" " alt="" coords="396,460,562,485"/>
+<area shape="rect" id="node27" href="$Environment_8cpp.html" title=" " alt="" coords="586,460,705,485"/>
+<area shape="rect" id="node28" href="$FieldLayout_8hpp.html" title=" " alt="" coords="729,460,842,485"/>
+<area shape="rect" id="node29" href="$Inform_8cpp.html" title=" " alt="" coords="867,460,950,485"/>
+<area shape="rect" id="node30" href="$Ippl_8cpp.html" title=" " alt="" coords="974,460,1040,485"/>
+<area shape="rect" id="node31" href="$IpplInfo_8cpp.html" title=" " alt="" coords="1065,460,1154,485"/>
+<area shape="rect" id="node32" href="$IpplTimings_8cpp.html" title=" " alt="" coords="1178,460,1292,485"/>
+<area shape="rect" id="node33" href="$ParallelDispatch_8h.html" title=" " alt="" coords="1316,460,1442,485"/>
+<area shape="rect" id="node34" href="$ParticleAttrib_8hpp.html" title=" " alt="" coords="1466,460,1588,485"/>
+<area shape="rect" id="node35" href="$SubFieldLayout_8hpp.html" title=" " alt="" coords="1612,460,1748,485"/>
+<area shape="rect" id="node36" href="$TileSizeCache_8cpp.html" title="CSV parsing and file IO for the singleton tile&#45;size cache." alt="" coords="1773,460,1902,485"/>
+<area shape="rect" id="node38" href="$FEMMaxwellDiffusionSolver_8h.html" title=" " alt="" coords="2890,460,3084,485"/>
+<area shape="rect" id="node40" href="$NUFFT_8h.html" title="Non&#45;uniform FFT specialization (NUFFTransform tag)." alt="" coords="3373,299,3449,324"/>
+<area shape="rect" id="node41" href="$Transform_8h.html" title="Aggregate include of all IPPL FFT transform specializations." alt="" coords="3468,379,3559,405"/>
+<area shape="rect" id="node43" href="$FEMPoissonSolver_8h.html" title=" " alt="" coords="1754,379,1897,405"/>
+<area shape="rect" id="node44" href="$FFTPeriodicPoissonSolver_8h.html" title=" " alt="" coords="2044,379,2231,405"/>
+<area shape="rect" id="node45" href="$NullSolver_8h.html" title=" " alt="" coords="1432,379,1524,405"/>
+<area shape="rect" id="node46" href="$PoissonCG_8h.html" title=" " alt="" coords="1922,379,2020,405"/>
+<area shape="rect" id="node47" href="$PreconditionedFEMPoissonSolver_8h.html" title=" " alt="" coords="1548,372,1730,412"/>
+<area shape="rect" id="node49" href="$UniformCartesian_8h.html" title=" " alt="" coords="2775,299,2908,324"/>
+<area shape="rect" id="node50" href="$FiniteElementSpace_8h.html" title=" " alt="" coords="2712,379,2860,405"/>
+</map>
